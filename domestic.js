@@ -122,7 +122,7 @@ function card(r) {
     const src = r.th && thumbs[idx] && thumbs[idx][r.th]; t.textContent = '';
     if (src) { const i = new Image(); i.alt = r.game + ' 소재'; i.loading = 'lazy'; i.src = src; t.append(i); }
     else t.append(el('span', 'ph', r.th ? '불러오는 중' : '미리보기 없음 (투명성 센터에서 확인)'));
-    if (ended) { const e = el('span', 'endtag', '종료'); e.title = '최근 30일 동안 노출되지 않아 아카이브로 옮겨진 소재입니다'; t.append(e); }
+    if (ended) { const e = el('span', 'endtag', '종료'); e.title = '마지막 노출 후 ' + ((D && D.endDays) || 7) + '일 넘게 노출되지 않아 종료로 본 소재입니다 (다시 노출되면 노출 중으로 돌아옵니다)'; t.append(e); }
     else if (isNew(r, 7)) t.append(el('span', 'badge', 'NEW'));
     t.append(el('span', 'typetag', r.type));
     if (r.n > 1) { const g = el('span', 'grouptag', (r.type === '이미지' ? '사이즈 ' : '등록 ') + r.n + '건 묶음'); g.title = r.type === '이미지' ? '같은 소재를 배너 크기별로 등록한 것을 하나로 묶었습니다' : '같은 영상을 여러 캠페인에 등록한 것을 하나로 묶었습니다'; t.append(g); }
@@ -608,7 +608,8 @@ function boot() {
     setView('gallery');
     const dt = new Date(d.updated * 1000);
     $('updated').textContent = fmtDate(d.updated) + ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
-    $('coverage').textContent = '게임사 ' + d.companies.length + '곳 · 게임 ' + d.games.length + '종 추적';
+    $('coverage').textContent = '게임사 ' + d.companies.length + '곳 · 게임 ' + d.games.length + '종 추적' + (d.pending ? ' · 계정 ' + d.pending + '개 확인 대기' : '');
+    if (d.pending) $('coverage').title = '이번 업데이트에서 아직 확인하지 못한 광고 계정입니다. 이 계정 소재는 마지막 확인 때 상태를 유지합니다.';
     render();
   }).catch((e) => { console.error(e); $('grid').append(el('div', 'empty', '데이터를 불러오지 못했습니다. 새로고침해 보세요.')); });
 }
