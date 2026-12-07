@@ -1,0 +1,292 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>게임 광고 센터</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="domestic.css">
+<link rel="stylesheet" href="global.css">
+
+<div class="app">
+  <div class="brandbar">
+    <div class="brand"><b>게임 광고 센터<em class="beta">Beta</em></b><span id="brandSub">by Google · KOR</span></div>
+  </div>
+  <aside class="side" id="side" aria-label="보기와 필터">
+
+
+    <div class="fpanel" id="fpanel">
+      <button class="resetbtn" id="resetBtn" type="button" title="필터와 검색어를 모두 처음 상태로 되돌립니다">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        필터·검색 전체 초기화</button>
+      <!-- sections marked data-scope show only under that category; unmarked ones are shared and keep their choice across both -->
+      <section class="fsec" data-scope="gl" hidden>
+        <h2 class="fhead"><span>1</span>권역</h2>
+        <div class="seg" id="segArea"></div>
+        <span class="fnote">콘텐츠를 수집한 유튜브 권역</span>
+      </section>
+      <section class="fsec">
+        <h2 class="fhead"><span>1</span>게임사·게임</h2>
+        <div class="fgroup"><span class="flabel">게임사 지역</span><div class="seg" id="segRegion"></div></div>
+        <div class="fgroup"><label class="flabel" for="fCompany">게임사</label><select id="fCompany"></select></div>
+        <div class="fgroup"><label class="flabel" for="fGame">게임</label><select id="fGame"></select></div>
+      </section>
+      <section class="fsec">
+        <h2 class="fhead"><span>2</span>게임 플랫폼</h2>
+        <div class="seg" id="segDevice"></div>
+        <span class="fnote" id="deviceNote">게임 출시 플랫폼 기준 (광고가 노출된 기기가 아님)</span>
+      </section>
+      <section class="fsec" id="secGenre">
+        <h2 class="fhead"><span>3</span>장르·특징</h2>
+        <div class="fgroup"><span class="flabel">장르</span><div class="chips" id="genreChips"></div></div>
+        <div class="fgroup"><span class="flabel">특징 (여러 개 선택 시 모두 해당)</span><div class="chips" id="tagChips"></div></div>
+      </section>
+      <section class="fsec" data-scope="kr">
+        <h2 class="fhead"><span>4</span>노출 상태</h2>
+        <div class="seg" id="segStatus"></div>
+      </section>
+      <section class="fsec" data-scope="kr">
+        <h2 class="fhead"><span>5</span>소재 조건</h2>
+        <div class="fgroup"><span class="flabel">소재 형식</span><div class="seg" id="segType"></div></div>
+        <div class="fgroup"><label class="flabel" for="fPeriod">신규·장기</label>
+          <select id="fPeriod">
+            <option value="">전체</option>
+            <option value="new7">신규 (최초 노출 7일 이내)</option>
+            <option value="new14">신규 (최초 노출 14일 이내)</option>
+            <option value="long">최초 노출 60일 이상</option>
+          </select></div>
+        <label class="check" for="fPreview"><input type="checkbox" id="fPreview" checked> 미리보기 있는 소재만</label>
+      </section>
+      <section class="fsec" data-scope="gl" hidden>
+        <h2 class="fhead"><span>5</span>콘텐츠 조건</h2>
+        <div class="fgroup"><label class="flabel" for="fFormat">포맷</label><select id="fFormat"></select></div>
+        <div class="fgroup"><label class="flabel" for="fRecent">게시 시점</label>
+          <select id="fRecent">
+            <option value="">전체</option>
+            <option value="new7">게시 7일 이내</option>
+            <option value="new14">게시 14일 이내</option>
+          </select></div>
+        <label class="check" for="fSponsor"><input type="checkbox" id="fSponsor"> 협찬 표기 콘텐츠만</label>
+        <label class="check" for="fPlayable"><input type="checkbox" id="fPlayable" checked> 재생 가능한 영상만</label>
+      </section>
+    </div>
+
+    <details class="about" data-scope="gl" hidden>
+      <summary>글로벌 콘텐츠 기준</summary>
+      <p>유튜브 공식 채널과 크리에이터 콘텐츠를 5개 권역(한국·일본·대만·북미·유럽)에서 모았습니다. 조회수·좋아요·댓글은 유튜브 공개 수치이며 측면 하단의 데이터 기준일 값입니다.</p>
+      <p>주요 신규 소재는 기준일 7일 이내, 주요 소재는 1년 이내 업로드 영상 중 조회수 상위를 권역마다 공식 5 · 크리에이터 5로 보여줍니다(한 게임은 구분마다 최대 2개). 콘텐츠 갤러리는 업로드 90일 이내는 월별 카드, 그 이전은 썸네일 없는 목록으로 계속 쌓입니다.</p>
+      <p>장르와 특징 태그는 국내 광고 소재와 같은 규칙으로 붙였습니다. 게임 플랫폼은 게임 사전 기준이며, 사전에 없는 게임은 MO로 봅니다.</p>
+      <p>공식 채널에는 게임사가 만든 콘텐츠와 플랫폼·현장 촬영 콘텐츠가 함께 들어갑니다. 재생할 수 없게 된 영상은 집계에서 뺍니다.</p>
+    </details>
+    <details class="about" data-scope="gl" hidden>
+      <summary>포맷 정의</summary>
+      <div id="glFormatDefs"><p>글로벌 데이터를 불러오면 표시됩니다.</p></div>
+    </details>
+    <details class="about" data-scope="kr">
+      <summary>분류 기준</summary>
+      <p>게임은 앱 이름, 광고 문구, 유튜브 영상 제목으로 판별합니다. 같은 광고 계정의 소재가 90% 이상 한 게임이면 나머지도 그 게임으로 보고 '추정'을 붙입니다.</p>
+      <p>같은 영상, 또는 같은 계정·게임·시작일에 색감이 같은 배너는 크기별 등록을 하나로 묶습니다.</p>
+      <p>장르는 게임마다 하나(여러 이용자가 한 필드를 공유하면 MMORPG, 그 외 RPG는 RPG)이고, 수집형·방치형 같은 성격은 특징 태그로 여러 개 붙습니다. 태그를 여러 개 고르면 모두 해당하는 소재만 남습니다.</p>
+      <p>게임 플랫폼은 광고가 노출된 기기가 아니라 게임을 즐기는 플랫폼입니다. 앱 설치 광고면 MO, 아니면 게임의 출시 플랫폼을 따릅니다(투명성 센터는 노출 기기를 공개하지 않습니다). 최근 30일 동안 노출되지 않은 소재는 '종료'로 아카이브에 남습니다.</p>
+    </details>
+    <details class="about" data-scope="kr">
+      <summary>운영 스타일·소재 신호 기준</summary>
+      <p>노출 기간과 묶음 수로 추정한 운영 신호이며, 성과(노출수·전환) 지표가 아닙니다.</p>
+      <p>운영 스타일은 게임 단위: 그 게임이 소재를 어떻게 돌리는지. 소재 5건 이상일 때 최근 14일 신규 비중 50% 이상이면 단기 교체형, 20% 이하이면서 평균 노출 45일 이상이면 장기 집행형, 그 밖은 균형형.</p>
+      <p>소재 신호는 소재 단위: 개별 소재에 붙는 표시. 장수 소재: 같은 게임 소재 중 집행 지수 상위 20%이면서 30일 이상(소재 5건 이상인 게임). 확장 중: 묶음 3건 이상, 14일 넘게 노출. 테스트 중: 최초 노출 14일 이내, 묶음 2건 이상. 동시 런칭: 최근 30일 안에 같은 게임 소재 10건 이상이 같은 날 시작. 재가동: 종료됐던 소재가 다시 노출(최근 30일).</p>
+      <p>집행 지수 = 노출 일수 × 확장 보너스(1 + 0.5·log₂ 묶음 수, 최대 3배).</p>
+    </details>
+    <div class="stamp" data-scope="kr">데이터 기준 <b id="updated">—</b><br><span id="coverage">—</span></div>
+    <div class="stamp" data-scope="gl" hidden>데이터 기준 <b id="glUpdated">—</b><br><span id="glCoverage">—</span></div>
+  </aside>
+
+  <div class="scopebar">
+    <nav class="scopenav" role="tablist" aria-label="분류">
+      <button class="scopebtn" role="tab" id="scopeKr" aria-selected="true" aria-controls="subKr" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        국내 광고 소재</button>
+      <button class="scopebtn" role="tab" id="scopeGl" aria-selected="false" aria-controls="subGl" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.8 8h12.4M8 1.7c2 2 2 10.6 0 12.6M8 1.7c-2 2-2 10.6 0 12.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        글로벌 게임 콘텐츠</button>
+    </nav>
+  </div>
+  <header class="topnav">
+    <nav class="nav" id="subGl" role="tablist" aria-label="글로벌 게임 콘텐츠 보기" hidden>
+      <button class="navbtn" role="tab" id="tabGlNew" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.4.5-3.3 3 .9 4.4L8 11.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="currentColor"/></svg>
+        권역별 주요 신규 소재</button>
+      <button class="navbtn" role="tab" id="tabGlHome" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.2 8 2.5l6 4.7v6.3a1 1 0 0 1-1 1h-3v-4H6v4H3a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        권역별 주요 소재</button>
+      <button class="navbtn" role="tab" id="tabGlTitles" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="2.4" rx="1" fill="currentColor"/><rect x="1.5" y="6.8" width="13" height="2.4" rx="1" fill="currentColor"/><rect x="1.5" y="11.6" width="13" height="2.4" rx="1" fill="currentColor"/></svg>
+        타이틀 현황</button>
+      <button class="navbtn" role="tab" id="tabGlCompare" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="8" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="6.5" y="4" width="3" height="10.5" rx="1" fill="currentColor"/><rect x="11.5" y="1.5" width="3" height="13" rx="1" fill="currentColor"/></svg>
+        권역·포맷 비교</button>
+      <button class="navbtn" role="tab" id="tabGlGallery" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/></svg>
+        콘텐츠 갤러리<span class="cnt" id="cntGlGallery"></span></button>
+    </nav>
+    <nav class="nav" id="subKr" role="tablist" aria-label="국내 광고 소재 보기">
+      <button class="navbtn" role="tab" id="tabGallery" aria-selected="true" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="currentColor"/></svg>
+        소재 갤러리<span class="cnt" id="cntGallery"></span></button>
+      <button class="navbtn" role="tab" id="tabGames" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="2.4" rx="1" fill="currentColor"/><rect x="1.5" y="6.8" width="13" height="2.4" rx="1" fill="currentColor"/><rect x="1.5" y="11.6" width="13" height="2.4" rx="1" fill="currentColor"/></svg>
+        게임별 현황<span class="cnt" id="cntGames"></span></button>
+      <button class="navbtn" role="tab" id="tabArchive" aria-selected="false" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="3.5" rx="1" fill="currentColor"/><path d="M2.5 6.5h11v6.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="currentColor" opacity="0.6"/><rect x="6" y="8.5" width="4" height="1.6" rx="0.8" fill="currentColor"/></svg>
+        아카이브<span class="cnt" id="cntArchive"></span></button>
+    </nav>
+    <div class="toolrow">
+      <input type="search" class="search" id="fText" list="gameList" placeholder="게임명·광고 문구 검색 → Enter로 추가 (여러 개 가능)" aria-label="검색어 입력 후 Enter로 추가" aria-describedby="termBar">
+      <datalist id="gameList"></datalist>
+      <!-- exposure range: creatives shown at least one day inside it -->
+      <div class="range" role="group" aria-label="노출 기간" title="이 기간에 하루라도 노출된 소재">
+        <span class="rlab" id="rangeLab">노출 기간</span>
+        <input type="date" id="fFrom" aria-label="노출 기간 시작일"><span aria-hidden="true">~</span><input type="date" id="fTo" aria-label="노출 기간 종료일">
+        <select id="fQuick" aria-label="노출 기간 빠른 선택"></select>
+      </div>
+      <button class="filterbtn" id="filterBtn" type="button" aria-expanded="false" aria-controls="fpanel">필터</button>
+      <label class="sortlab" for="fSort">정렬 <select id="fSort"></select></label>
+      <button class="exportbtn" id="exportBtn" type="button" aria-haspopup="dialog" aria-controls="xdlg" title="지금 필터에 맞는 소재를 PPT로 내보내기">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.2M4.8 6.6 8 9.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5v2.2c0 .6.5 1 1 1h9c.6 0 1-.4 1-1v-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>PPT 내보내기</span></button>
+    </div>
+    <!-- saved search terms: any of them matches (OR); each chip removes itself -->
+    <div class="termbar" id="termBar" aria-live="polite" hidden></div>
+  </header>
+
+  <main class="main">
+    <h1 class="sr-only" id="viewTitle">소재 갤러리</h1>
+
+
+    <section class="strip" aria-label="글로벌 콘텐츠 요약" data-scope="gl" hidden>
+      <div class="kpi k1"><i aria-hidden="true">▶</i><div><div class="k">콘텐츠</div><div class="v" id="gTotal">—</div></div></div>
+      <div class="kpi k2"><i aria-hidden="true">N</i><div><div class="k">7일 신규 업로드</div><div class="v" id="gViews">—</div></div></div>
+      <div class="kpi k3"><i aria-hidden="true">G</i><div><div class="k">타이틀</div><div class="v" id="gTitles">—</div></div></div>
+      <div class="kpi k4"><i aria-hidden="true">M</i><div style="min-width:0"><div class="k" id="gTopK" title="크리에이터 영상 조회수의 가운데 값. 합계와 달리 광고로 키운 영상 몇 개에 휘둘리지 않아요">크리에이터 조회수 중간값</div><div class="v" id="gTop">—</div></div></div>
+    </section>
+    <section class="strip" aria-label="요약" data-scope="kr">
+      <div class="kpi k1"><i aria-hidden="true">■</i><div><div class="k" id="sTotalK">집행 중 소재</div><div class="v" id="sTotal">—</div></div></div>
+      <div class="kpi k2"><i aria-hidden="true">N</i><div><div class="k">최근 7일 신규</div><div class="v" id="sNew">—</div></div></div>
+      <div class="kpi k3"><i aria-hidden="true">G</i><div><div class="k">광고 집행 게임</div><div class="v" id="sGames">—</div></div></div>
+      <div class="kpi k4"><i aria-hidden="true">★</i><div style="min-width:0"><div class="k" id="sTopK">신규 최다 게임</div><div class="v small" id="sTop">—</div></div></div>
+    </section>
+
+    <div class="activebar" id="activeBar" aria-live="polite"></div>
+
+    <div id="viewGallery" style="display:grid;gap:16px">
+      <div class="grid" id="grid"></div>
+      <button class="btn" id="more" type="button" hidden>더 보기</button>
+    </div>
+    <div id="viewGames" style="display:grid;gap:14px" hidden>
+      <section class="sigbar" aria-label="운영 스타일과 소재 신호">
+        <div class="sigtop"><b>운영 스타일<small>게임 단위</small></b><div class="sigseg" id="styleSeg"></div></div>
+        <div class="sigtop"><b>소재 신호<small>소재 단위</small></b><div class="sigseg" id="sigSeg"></div></div>
+        <div class="lens" id="lensBox" aria-live="polite"></div>
+      </section>
+      <div class="insights" id="insights"></div>
+      <div class="tablewrap"><table>
+        <thead id="gameHead"></thead>
+        <tbody id="gameRows"></tbody>
+      </table></div>
+    </div>
+    <div id="viewArchive" style="display:grid;gap:22px" hidden>
+      <div class="archhead" id="archHead"></div>
+      <div id="archMonths" style="display:grid;gap:26px"></div>
+    </div>
+    <!-- global content views; the cards fill in once site/global/*.json is connected -->
+    <div id="viewGlNew" style="display:grid;gap:26px" hidden>
+      <p class="glnote" id="glNewNote"></p>
+      <section class="weekly" id="glWeekly" aria-label="이번 주 요약"></section>
+      <div id="glNewRegions" style="display:grid;gap:30px"></div>
+    </div>
+    <div id="viewGlHome" style="display:grid;gap:26px" hidden>
+      <p class="glnote" id="glHomeNote"></p>
+      <div id="glRegions" style="display:grid;gap:30px"></div>
+    </div>
+    <div id="viewGlTitles" style="display:grid;gap:14px" hidden>
+      <p class="glnote" id="glTitlesNote"></p>
+      <div class="tablewrap"><table class="gltitles">
+        <thead><tr><th>권역</th><th>구분</th><th>플랫폼</th><th>타이틀</th><th>출시</th><th class="num">공식</th><th class="num">크리에이터</th><th class="num">7일 신규</th><th>최다 포맷 (크리에이터)</th><th>대표 영상</th><th>상태</th></tr></thead>
+        <tbody id="glTitleRows"></tbody>
+      </table></div>
+    </div>
+    <div id="viewGlCompare" style="display:grid;gap:26px" hidden>
+      <p class="glnote" id="glCompareNote"></p>
+      <section class="month">
+        <h3>권역 × 포맷<small id="cmpFmtNote"></small>
+          <span class="laneseg" role="group" aria-label="비교할 채널 구분" style="margin-left:auto">
+            <button type="button" id="cmpCreator" aria-pressed="true">크리에이터</button>
+            <button type="button" id="cmpOfficial" aria-pressed="false">공식</button>
+          </span></h3>
+        <div class="tablewrap"><table class="cmp" id="cmpFmt"></table></div>
+      </section>
+      <section class="month">
+        <h3>여러 권역에서 수집한 게임<small>같은 게임이 권역마다 어떻게 다르게 소비되는지</small></h3>
+        <div id="cmpGames" style="display:grid;gap:14px"></div>
+      </section>
+      <section class="month">
+        <h3>반응도 높은 크리에이터 콘텐츠<small>조회수 대비 좋아요·댓글 비율 상위 (조회 1만 이상)</small></h3>
+        <div id="cmpEngage" style="display:grid;gap:18px"></div>
+      </section>
+    </div>
+    <div id="viewGlGallery" style="display:grid;gap:16px" hidden>
+      <div class="glhead">
+        <h2>콘텐츠 갤러리</h2>
+        <div class="laneseg" role="group" aria-label="채널 구분">
+          <button type="button" id="laneAll" aria-pressed="true">전체 <span class="n" id="nAll"></span></button>
+          <button type="button" id="laneOfficial" aria-pressed="false">공식 <span class="n" id="nOfficial"></span></button>
+          <button type="button" id="laneCreator" aria-pressed="false">크리에이터 <span class="n" id="nCreator"></span></button>
+        </div>
+      </div>
+      <div id="glMonths" style="display:grid;gap:26px"></div>
+      <section class="month" id="glOld" hidden>
+        <h3 id="glOldHead"></h3>
+        <div class="tablewrap"><table class="gllist">
+          <thead><tr><th>게시일</th><th>권역</th><th>게임</th><th>구분</th><th>제목</th><th>채널</th><th class="num">조회수</th><th class="num">좋아요</th></tr></thead>
+          <tbody id="glOldRows"></tbody>
+        </table></div>
+      </section>
+      <button class="btn" id="glMore" type="button" hidden>더 보기</button>
+    </div>
+  </main>
+</div>
+
+<!-- full genre / feature list, opened from the rail's "더보기"; floats to the right of the rail -->
+<div class="flyout" id="flyout" role="dialog" aria-modal="false" aria-labelledby="flyTitle" hidden>
+  <div class="flyhead"><b id="flyTitle"></b><button class="flyclose" id="flyClose" type="button" aria-label="닫기">×</button></div>
+  <p class="flynote" id="flyNote"></p>
+  <div class="chips" id="flyChips"></div>
+</div>
+
+<!-- PPT export: takes the creatives matching the current filters (gallery basis), builds a deck in the browser -->
+<div class="xdlg" id="xdlg" role="dialog" aria-modal="true" aria-labelledby="xTitle" hidden>
+  <div class="xbox">
+    <div class="xhead"><b id="xTitle">PPT로 내보내기</b><button class="flyclose" id="xClose" type="button" aria-label="닫기">×</button></div>
+    <p class="xsum" id="xSummary"></p>
+    <div class="xconds" id="xConds"></div>
+    <div class="xrow"><label for="xGroup">구분</label>
+      <select id="xGroup"><option value="game" selected>게임별</option><option value="co">게임사별</option><option value="co-game">게임사 → 게임별</option><option value="">구분 없음</option></select>
+      <span class="xhint">구분마다 간지 + 새 슬라이드</span></div>
+    <div class="xrow"><label for="xPer">한 장에</label>
+      <select id="xPer"><option value="4">4개 (크게)</option><option value="6" selected>6개</option><option value="9">9개 (촘촘하게)</option></select></div>
+    <div class="xrow"><label for="xMax">최대</label>
+      <select id="xMax"><option value="30">30건</option><option value="60" selected>60건</option><option value="120">120건</option><option value="240">240건</option></select>
+      <span class="xhint">현재 정렬 순서대로 · 구분이 있으면 그룹별로 고르게</span></div>
+    <label class="xcheck" for="xDedupe" id="xDedupeRow"><input type="checkbox" id="xDedupe" checked> 비슷한 소재는 하나만 넣기 <span class="xhint">같은 게임에서 같은 그림을 크기·비율만 바꾼 소재</span></label>
+    <p class="xnote" id="xNote">구글이 문구를 조합해 만드는 반응형·텍스트 광고(흰 바탕 레이아웃)는 빠집니다. 이미지 소재는 중간 해상도(긴 변 800px), 영상 소재는 유튜브 썸네일로 들어갑니다. 각 소재에 게임·게임사·노출 기간·카피와 투명성 센터 링크가 붙습니다.</p>
+    <p class="xstatus" id="xStatus" aria-live="polite"></p>
+    <div class="xbtns"><button class="xbtn" id="xCancel" type="button">닫기</button><button class="xbtn primary" id="xGo" type="button">PPT 만들기</button></div>
+  </div>
+</div>
+
+<!-- 스크립트: common.js(마스터) → domestic.js(국내 탭) → global.js(글로벌 탭) 순서로 읽고, 마지막에 boot()로 시작 -->
+<script src="common.js"></script>
+<script src="domestic.js"></script>
+<script src="global.js"></script>
+<script>boot();</script>
